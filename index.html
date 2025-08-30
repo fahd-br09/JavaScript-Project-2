@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript Functions Demo</title>
+</head>
+<body>
+  <h1>JavaScript Functions Demo</h1>
+  <p>Open the browser console (F12 → Console) to see results.</p>
+  
+  <button onclick="testStringFunctions()">Test String Functions</button>
+  <button onclick="testArrayFunctions()">Test Array Functions</button>
+  <button onclick="testMathFunctions()">Test Math Functions</button>
+  
+  <script>
+    // ===============================
+    // String Manipulation Functions
+    // ===============================
+
+    // Reverse a String
+    function reverseString(str) {
+      return str.split("").reverse().join("");
+    }
+
+    // Count Characters
+    function countCharacters(str) {
+      return str.length;
+    }
+
+    // Capitalize Words
+    function capitalizeWords(sentence) {
+      return sentence
+        .split(" ")
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(" ");
+    }
+
+    // ===============================
+    // Array Functions
+    // ===============================
+
+    // Find Maximum
+    function findMax(arr) {
+      return Math.max(...arr);
+    }
+
+    // Find Minimum
+    function findMin(arr) {
+      return Math.min(...arr);
+    }
+
+    // Sum of Array
+    function sumArray(arr) {
+      return arr.reduce((sum, num) => sum + num, 0);
+    }
+
+    // Filter Array
+    function filterArray(arr, conditionFn) {
+      return arr.filter(conditionFn);
+    }
+
+    // ===============================
+    // Mathematical Functions
+    // ===============================
+
+    // Factorial
+    function factorial(n) {
+      if (n < 0) return undefined; 
+      let result = 1;
+      for (let i = 1; i <= n; i++) {
+        result *= i;
+      }
+      return result;
+    }
+
+    // Prime Number Check
+    function isPrime(n) {
+      if (n <= 1) return false;
+      for (let i = 2; i <= Math.sqrt(n); i++) {
+        if (n % i === 0) return false;
+      }
+      return true;
+    }
+
+    // Fibonacci Sequence
+    function fibonacci(n) {
+      if (n <= 0) return [];
+      if (n === 1) return [0];
+      let seq = [0, 1];
+      while (seq.length < n) {
+        seq.push(seq[seq.length - 1] + seq[seq.length - 2]);
+      }
+      return seq;
+    }
+
+    // ===============================
+    // Test Functions
+    // ===============================
+
+    function testStringFunctions() {
+      console.log("=== String Functions ===");
+      console.log("Reverse 'hello':", reverseString("hello"));
+      console.log("Count Characters in 'hello':", countCharacters("hello"));
+      console.log("Capitalize 'hello world':", capitalizeWords("hello world"));
+    }
+
+    function testArrayFunctions() {
+      console.log("=== Array Functions ===");
+      let numbers = [3, 7, 1, 9, 2];
+      console.log("Max:", findMax(numbers));
+      console.log("Min:", findMin(numbers));
+      console.log("Sum:", sumArray(numbers));
+      console.log("Filter even:", filterArray(numbers, n => n % 2 === 0));
+    }
+
+    function testMathFunctions() {
+      console.log("=== Math Functions ===");
+      console.log("Factorial of 5:", factorial(5));
+      console.log("Is 7 prime?:", isPrime(7));
+      console.log("Is 10 prime?:", isPrime(10));
+      console.log("Fibonacci(7):", fibonacci(7));
+    }
+  </script>
+</body>
+</html>
